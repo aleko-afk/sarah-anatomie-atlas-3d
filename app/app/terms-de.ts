@@ -1,7 +1,8 @@
 
 /**
- * Deutsche und lateinische Anatomiebezeichnungen.
- * Die englischen Namen dienen als Suchbegriffe für den Quelldatensatz.
+ * Anatomisches Wörterbuch
+ * Deutsche und lateinische Bezeichnungen
+ * für die anatomischen Strukturen der Lernapp.
  */
 
 export interface AnatomyTerm {
@@ -114,21 +115,34 @@ export const TERMS_DE: Record<string, AnatomyTerm> = {
   "ureter": { de: "Harnleiter", la: "Ureter" }
 };
 
+/**
+ * Sucht die deutsche und lateinische Bezeichnung.
+ */
 export function getGermanTerm(sourceName: string): AnatomyTerm | undefined {
   const key = sourceName.toLowerCase().trim();
   return TERMS_DE[key];
 }
 
+/**
+ * Gibt die deutsche Bezeichnung zurück.
+ */
 export function getGermanName(sourceName: string): string {
   return getGermanTerm(sourceName)?.de ?? sourceName;
 }
 
+/**
+ * Gibt die lateinische Bezeichnung zurück.
+ */
 export function getLatinName(sourceName: string): string {
   return getGermanTerm(sourceName)?.la ?? "";
 }
 
+/**
+ * Liefert alle Bezeichnungen für die Suche.
+ */
 export function getSearchNames(sourceName: string): string[] {
   const term = getGermanTerm(sourceName);
+
   return [
     sourceName,
     ...(term ? [term.de, term.la, ...(term.aliases ?? [])] : [])

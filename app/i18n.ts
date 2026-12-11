@@ -1,116 +1,116 @@
-/** Interface language. Anatomical names and descriptions are translated
- * separately, in `terms-ar.json` and `anatomy-ar.ts`, because they come from
- * sources with their own provenance rather than from this file. */
-export type Language = 'en'|'ar';
-export const LANGUAGES:{id:Language;label:string;direction:'ltr'|'rtl'}[] = [
- {id:'en',label:'English',direction:'ltr'},
- {id:'ar',label:'العربية',direction:'rtl'},
+
+/** Deutsche Benutzeroberfläche des Human Atlas. */
+
+export type Language = 'en' | 'ar' | 'de';
+
+export const LANGUAGES: {
+  id: Language;
+  label: string;
+  direction: 'ltr' | 'rtl';
+}[] = [
+  { id: 'de', label: 'Deutsch', direction: 'ltr' },
 ];
-export const direction = (language:Language) => LANGUAGES.find(l=>l.id===language)?.direction ?? 'ltr';
 
-/** Every piece of interface text, in both languages. */
+export const direction = (_language: Language) => 'ltr' as const;
+
 const TEXT = {
- title:{en:'Human Atlas',ar:'أطلس الجسم البشري'},
- eyebrow:{en:'INTERACTIVE ANATOMY',ar:'تشريح تفاعلي'},
- pieces:{en:'modeled pieces',ar:'قطعة مُجسَّمة'},
- referenceBody:{en:'reference body',ar:'الجسم المرجعي'},
- referenceBodyLabel:{en:'Reference body',ar:'الجسم المرجعي'},
- language:{en:'Language',ar:'اللغة'},
+  title: 'Human Atlas',
+  eyebrow: 'INTERAKTIVE ANATOMIE',
+  pieces: 'modellierte Strukturen',
+  referenceBody: 'Referenzkörper',
+  referenceBodyLabel: 'Referenzkörper',
+  language: 'Sprache',
 
- findStructure:{en:'Find a structure',ar:'ابحث عن تركيب'},
- searchAnatomy:{en:'Search anatomy',ar:'البحث في التشريح'},
- findAnatomy:{en:'Find anatomy',ar:'البحث في التشريح'},
- searchNamed:{en:'Search named anatomical structures',ar:'ابحث في التراكيب التشريحية المسماة'},
- searchPlaceholder:{en:'Heart, femur, cranial nerve…',ar:'قلب، عظم الفخذ، عصب قحفي…'},
- closeSearch:{en:'Close search',ar:'إغلاق البحث'},
- noMatches:{en:'No structures match your search.',ar:'لا توجد تراكيب مطابقة لبحثك.'},
- searchHintEmpty:{en:'Start with a major organ, or search every named structure.',ar:'ابدأ بعضو رئيسي، أو ابحث في كل تركيب مسمى.'},
- searchHintTyping:{en:'Showing up to 80 matches. Refine your search to find smaller structures.',ar:'يُعرض حتى ٨٠ نتيجة. ضيّق بحثك للوصول إلى التراكيب الأصغر.'},
- piece:{en:'piece',ar:'قطعة'},
- pieces_plural:{en:'pieces',ar:'قطعة'},
+  findStructure: 'Struktur suchen',
+  searchAnatomy: 'Anatomie durchsuchen',
+  findAnatomy: 'Anatomie finden',
+  searchNamed: 'Anatomische Strukturen suchen',
+  searchPlaceholder: 'Herz, Oberschenkelknochen, Nerv …',
+  closeSearch: 'Suche schließen',
+  noMatches: 'Keine passenden Strukturen gefunden.',
+  searchHintEmpty: 'Suche nach einem Organ oder einer anatomischen Struktur.',
+  searchHintTyping: 'Bis zu 80 Treffer werden angezeigt. Verfeinere deine Suche.',
+  piece: 'Struktur',
+  pieces_plural: 'Strukturen',
 
- systems:{en:'Systems',ar:'الأجهزة'},
- anatomicalLayers:{en:'Anatomical layers',ar:'الطبقات التشريحية'},
- openLayers:{en:'Open system layers',ar:'فتح طبقات الأجهزة'},
- closeSystems:{en:'Close systems',ar:'إغلاق الأجهزة'},
- presetAll:{en:'All',ar:'الكل'},
- presetSkeleton:{en:'Skeleton',ar:'الهيكل'},
- presetOrgans:{en:'Organs',ar:'الأعضاء'},
- showOnly:{en:'Show only',ar:'إظهار فقط'},
- show:{en:'Show',ar:'إظهار'},
- piecesVisible:{en:'pieces visible',ar:'قطعة ظاهرة'},
- hideAll:{en:'Hide all',ar:'إخفاء الكل'},
+  systems: 'Körpersysteme',
+  anatomicalLayers: 'Anatomische Ebenen',
+  openLayers: 'Körperebenen öffnen',
+  closeSystems: 'Körpersysteme schließen',
+  presetAll: 'Alle',
+  presetSkeleton: 'Skelett',
+  presetOrgans: 'Organe',
+  showOnly: 'Nur anzeigen:',
+  show: 'Anzeigen:',
+  piecesVisible: 'Strukturen sichtbar',
+  hideAll: 'Alle ausblenden',
 
- cameraControls:{en:'Camera controls',ar:'التحكم في الكاميرا'},
- explorerPanels:{en:'Explorer panels',ar:'لوحات المستكشف'},
- viewThreeQuarter:{en:'three-quarter view',ar:'منظور ثلاثة أرباع'},
- viewFront:{en:'front view',ar:'منظور أمامي'},
- viewSide:{en:'side view',ar:'منظور جانبي'},
- viewBack:{en:'back view',ar:'منظور خلفي'},
- autoRotate:{en:'Auto rotate',ar:'دوران تلقائي'},
- rotateBody:{en:'Rotate body',ar:'تدوير الجسم'},
- pauseRotation:{en:'Pause rotation',ar:'إيقاف الدوران'},
- reset:{en:'Reset',ar:'إعادة'},
- resetView:{en:'Reset view and layers',ar:'إعادة ضبط المنظور والطبقات'},
- assembleReset:{en:'Assemble and reset',ar:'إعادة التجميع'},
+  cameraControls: 'Kamerasteuerung',
+  explorerPanels: 'Anatomie-Ansicht',
+  viewThreeQuarter: 'Dreiviertelansicht',
+  viewFront: 'Vorderansicht',
+  viewSide: 'Seitenansicht',
+  viewBack: 'Rückansicht',
+  autoRotate: 'Automatische Drehung',
+  rotateBody: 'Körper drehen',
+  pauseRotation: 'Drehung pausieren',
+  reset: 'Zurücksetzen',
+  resetView: 'Ansicht und Ebenen zurücksetzen',
+  assembleReset: 'Zusammensetzen und zurücksetzen',
 
- explode:{en:'Explode anatomy',ar:'تفكيك التشريح'},
- assembled:{en:'Assembled',ar:'مُجمَّع'},
- everyPiece:{en:'Every piece',ar:'كل قطعة'},
- inventory:{en:'ANATOMICAL INVENTORY',ar:'جرد تشريحي'},
- separated:{en:'SEPARATED STRUCTURES',ar:'تراكيب مفصولة'},
- selectedStructure:{en:'SELECTED STRUCTURE',ar:'التركيب المحدد'},
+  explode: 'Anatomie auseinanderziehen',
+  assembled: 'Zusammengesetzt',
+  everyPiece: 'Alle Strukturen',
+  inventory: 'ANATOMISCHER ÜBERBLICK',
+  separated: 'GETRENNTE STRUKTUREN',
+  selectedStructure: 'AUSGEWÄHLTE STRUKTUR',
 
- dragToOrbit:{en:'Drag to orbit',ar:'اسحب للدوران'},
- dragToPan:{en:'Drag to pan',ar:'اسحب للتحريك'},
- pinchToZoom:{en:'Pinch to zoom',ar:'اقرص للتكبير'},
- tapToInspect:{en:'Tap to inspect',ar:'انقر للفحص'},
+  dragToOrbit: 'Ziehen zum Drehen',
+  dragToPan: 'Ziehen zum Verschieben',
+  pinchToZoom: 'Zusammenziehen zum Zoomen',
+  tapToInspect: 'Antippen zum Untersuchen',
 
- anatomy:{en:'ANATOMY',ar:'تشريح'},
- atlasReference:{en:'Atlas reference',ar:'مرجع الأطلس'},
- selectedPieces:{en:'Selected pieces',ar:'القطع المحددة'},
- includedStructures:{en:'Included structures',ar:'التراكيب المتضمنة'},
- andMore:{en:'more modeled pieces.',ar:'قطعة مُجسَّمة أخرى.'},
- and:{en:'And',ar:'و'},
- systemOverview:{en:'System overview · structure identified from source anatomy',ar:'نظرة عامة على الجهاز · التركيب محدد من التشريح المصدر'},
- isolate:{en:'Isolate structure',ar:'عزل التركيب'},
- showSurrounding:{en:'Show surrounding anatomy',ar:'إظهار التشريح المحيط'},
- clearSelection:{en:'Clear selection',ar:'إلغاء التحديد'},
- viewSource:{en:'View anatomical source',ar:'عرض المصدر التشريحي'},
+  anatomy: 'ANATOMIE',
+  atlasReference: 'Atlas-Referenz',
+  selectedPieces: 'Ausgewählte Strukturen',
+  includedStructures: 'Enthaltene Strukturen',
+  andMore: 'weitere modellierte Strukturen.',
+  and: 'Und',
+  systemOverview: 'Systemübersicht · Struktur aus der anatomischen Quelle',
+  isolate: 'Struktur isolieren',
+  showSurrounding: 'Umgebende Anatomie anzeigen',
+  clearSelection: 'Auswahl aufheben',
+  viewSource: 'Anatomische Quelle ansehen',
 
- aboutThisAtlas:{en:'About this atlas',ar:'عن هذا الأطلس'},
- sourceScope:{en:'SOURCE & SCOPE',ar:'المصدر والنطاق'},
- aboutTitle:{en:'A body, revealed.',ar:'جسدٌ مكشوف.'},
- aboutIntro:{en:'Explore the adult',ar:'استكشف التشريح المرجعي للبالغ'},
- aboutIntroFrom:{en:'reference anatomy from',ar:'من'},
- shared:{en:'The two reference bodies come from different projects, so their coverage and level of detail differ. Neither contains every human structure or variation. Named concepts can contain multiple pieces; each source mesh is rendered once.',
-        ar:'الجسمان المرجعيان من مشروعين مختلفين، فتغطيتهما ومستوى تفصيلهما مختلفان. ولا أحدهما يحوي كل تركيب أو تنوع بشري. المفهوم المسمى قد يضم عدة قطع، وكل شبكة مصدرية تُرسم مرة واحدة.'},
- caveat:{en:'Colors and system groupings are designed for exploration. The geometry is simplified for the web, and short explanations provide general educational context. This is an anatomical reference, not a diagnostic or surgical tool.',
-        ar:'الألوان وتجميع الأجهزة مصممة للاستكشاف. الهندسة مبسطة للويب، والشروح القصيرة تقدم سياقًا تعليميًا عامًا. هذا مرجع تشريحي، وليس أداة تشخيص أو جراحة.'},
- sourceHeading:{en:'Source',ar:'المصدر'},
- datasetLicense:{en:'Dataset license',ar:'رخصة البيانات'},
- originalGeometry:{en:'Original geometry & metadata',ar:'الهندسة الأصلية والبيانات الوصفية'},
- readPublication:{en:'Read the source publication',ar:'اقرأ البحث المنشور'},
- sourceCredits:{en:'Source & credits',ar:'المصدر والاعتمادات'},
+  aboutThisAtlas: 'Über diesen Atlas',
+  sourceScope: 'QUELLE UND UMFANG',
+  aboutTitle: 'Der menschliche Körper im Detail.',
+  aboutIntro: 'Entdecke den erwachsenen',
+  aboutIntroFrom: 'anatomischen Referenzkörper aus',
+  shared: 'Die beiden Referenzkörper stammen aus unterschiedlichen Projekten. Umfang und Detailgrad unterscheiden sich. Nicht jede menschliche Struktur oder Variante ist enthalten. Ein benannter Begriff kann mehrere Einzelstrukturen umfassen.',
+  caveat: 'Farben und Systemgruppen dienen der Orientierung. Die 3D-Geometrie ist für die Darstellung im Web vereinfacht. Die Erklärungen bieten allgemeine Lerninformationen. Dieser Atlas ist kein Diagnose- oder Operationsinstrument.',
+  sourceHeading: 'Quelle',
+  datasetLicense: 'Lizenz der Datensammlung',
+  originalGeometry: 'Ursprüngliche Geometrie und Metadaten',
+  readPublication: 'Quellveröffentlichung lesen',
+  sourceCredits: 'Quellen und Bildnachweise',
 
- preparing:{en:'Preparing the anatomy',ar:'جارٍ تحضير التشريح'},
- loadingBody:{en:'Loading',ar:'تحميل'},
- reference:{en:'reference anatomy',ar:'التشريح المرجعي'},
- reloadViewer:{en:'Reload viewer',ar:'إعادة تحميل العارض'},
- catalogueError:{en:'The anatomy catalogue could not be loaded.',ar:'تعذر تحميل فهرس التشريح.'},
+  preparing: 'Anatomie wird vorbereitet',
+  loadingBody: 'Lade',
+  reference: 'anatomischen Referenzkörper',
+  reloadViewer: 'Ansicht neu laden',
+  catalogueError: 'Der Anatomiekatalog konnte nicht geladen werden.',
 } as const;
 
 export type Phrase = keyof typeof TEXT;
-export const say = (language:Language, phrase:Phrase) => TEXT[phrase][language];
 
-/** Arabic writes several letters more than one way and marks vowels optionally,
- * so a search has to compare stripped forms or it misses obvious matches. */
-export const fold = (text:string) => text
- .toLowerCase()
- .replace(/[ً-ْٰـ]/g,'')
- .replace(/[أإآٱ]/g,'ا')
- .replace(/ى/g,'ي')
- .replace(/ؤ/g,'و')
- .replace(/ئ/g,'ي')
- .replace(/ة/g,'ه')
- .trim();
+/** Gibt unabhängig von der bisherigen Sprache immer Deutsch zurück. */
+export const say = (_language: Language, phrase: Phrase) => TEXT[phrase];
+ 
+/** Vereinheitlicht Suchbegriffe. */
+export const fold = (text: string) =>
+  text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();

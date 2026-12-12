@@ -1,6 +1,9 @@
-import {SYSTEMS_AR,EDITIONS_AR} from './anatomy-ar';
-import {EXPLANATIONS_AR} from './explanations-ar';
-import TERMS_AR from './terms-ar.json';
+import {
+  getGermanName,
+  getLatinName,
+  getSearchNames
+} from './terms-de';
+
 import type {Language} from './i18n';
 
 export type SystemId = 'skeletal'|'muscular'|'arterial'|'venous'|'nervous'|'digestive'|'respiratory'|'urinary'|'reproductive'|'lymphatic'|'endocrine'|'integumentary'|'connective'|'sensory'|'cardiac'|'pregnancy'|'brain'|'borrowed'|'donor-muscle';

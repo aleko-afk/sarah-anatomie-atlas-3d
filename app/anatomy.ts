@@ -350,39 +350,71 @@ const KEYS_BY_LENGTH = Object.keys(EXPLANATIONS).sort((a,b)=>b.length-a.length);
 /** Many source names qualify a structure the atlas already explains, as in
  * `Intervertebral disk of third lumbar vertebra`. Fall back to the structure. */
 const qualified = (name:string) => KEYS_BY_LENGTH.find(key=>name.startsWith(`${key} `)||name.endsWith(` ${key}`));
-/** The Arabic name of a structure, where the vocabulary has one. Names not
- * covered stay in English: that is normal in Arabic medical teaching, and a
- * guessed anatomical term is worse than an English one. */
-export const term = (name:string, language:Language) =>
- language==='ar' ? (TERMS_AR as Record<string,string>)[name.toLowerCase().trim()] ?? name : name;
-/** True when the Arabic vocabulary actually covers this name. */
-export const translated = (name:string) => (TERMS_AR as Record<string,string>)[name.toLowerCase().trim()]!==undefined;
-export const systemName = (id:SystemId, language:Language) =>
- (language==='ar' ? SYSTEMS_AR[id]?.name : undefined) ?? SYSTEMS.find(s=>s.id===id)?.name ?? '';
-export const edition_ = (sex:Sex, language:Language) => {
- const base=edition(sex);
- return language==='ar' ? {...base,...EDITIONS_AR[sex]} : base;
+/** Deutsche und lateinische Bezeichnungen der anatomischen Strukturen. */
+export const term = (name: string, _language: Language) =>
+  getGermanName(name);
+
+export const latinTerm = (name: string) =>
+  getLatinName(name);
+
+export const searchTerms = (name: string) =>
+  getSearchNames(name);
+
+/** Prüft, ob eine deutsche Übersetzung vorhanden ist. */
+export const translated = (name: string) =>
+  getGermanName(name) !== 'Deutsche Bezeichnung folgt';
+
+/** Deutsche Namen der anatomischen Systeme. */
+const SYSTEM_NAMES: Record<SystemId, string> = {
+  skeletal: 'Skelettsystem',
+  muscular: 'Muskelsystem',
+  arterial: 'Arterielles System',
+  venous: 'Venöses System',
+  nervous: 'Nervensystem',
+  digestive: 'Verdauungssystem',
+  respiratory: 'Atmungssystem',
+  urinary: 'Harnsystem',
+  reproductive: 'Fortpflanzungssystem',
+  lymphatic: 'Lymphsystem',
+  endocrine: 'Hormonsystem',
+  integumentary: 'Hautsystem',
+  connective: 'Bindegewebe',
+  sensory: 'Sinnesorgane',
+  cardiac: 'Herz-Kreislauf-System',
+  pregnancy: 'Schwangerschaft',
+  brain: 'Gehirnregionen',
+  borrowed: 'Übernommene Knochen',
+  'donor-muscle': 'Übernommene Beinmuskeln',
 };
 
-const entryFor = (name:string) => {
- const key=name.toLowerCase().trim(),base=shared(key);
- return EXPLANATIONS[key] ?? EXPLANATIONS[base] ?? EXPLANATIONS[qualified(base) ?? ''];
+export const systemName = (id: SystemId, _language: Language) =>
+  SYSTEM_NAMES[id] ?? '';
+
+/** Die jeweilige Referenzausgabe bleibt mit ihren Originalangaben erhalten. */
+export const edition_ = (sex: Sex, _language: Language) =>
+  edition(sex);
+
+const entryFor = (name: string) => {
+  const key = name.toLowerCase().trim();
+  const base = shared(key);
+
+  return EXPLANATIONS[key]
+    ?? EXPLANATIONS[base]
+    ?? EXPLANATIONS[qualified(base) ?? ''];
 };
-/** True when the atlas describes this structure itself, rather than falling back
- * to its system. The interface labels the fallback so the difference is visible. */
-export const described = (name:string) => entryFor(name)!==undefined;
-/** The English lookup finds which structure this is; Arabic then answers with
- * its own wording, and falls back to the English one where it has none yet. */
-const arabicFor = (name:string) => {
- const key=name.toLowerCase().trim(),base=shared(key);
- return EXPLANATIONS_AR[key] ?? EXPLANATIONS_AR[base] ?? EXPLANATIONS_AR[qualified(base) ?? ''];
-};
-export function explanation(name:string,system:SystemId,sex:Sex='male',language:Language='en'){
- if(language==='ar'){
-  const own=arabicFor(name);
-  if(own)return own;
-  const note=SYSTEMS_AR[system]?.description;
-  if(note&&!entryFor(name))return note;
- }
- return entryFor(name) ?? SYSTEM_NOTES[sex][system] ?? SYSTEMS.find(s=>s.id===system)?.description ?? '';
+
+export const described = (name: string) =>
+  entryFor(name) !== undefined;
+
+/** Anatomische Erklärung der ausgewählten Struktur. */
+export function explanation(
+  name: string,
+  system: SystemId,
+  sex: Sex = 'male',
+  _language: Language = 'de'
+) {
+  return entryFor(name)
+    ?? SYSTEM_NOTES[sex][system]
+    ?? SYSTEMS.find(s => s.id === system)?.description
+    ?? '';
 }

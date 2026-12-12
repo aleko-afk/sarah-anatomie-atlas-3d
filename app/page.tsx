@@ -16,7 +16,7 @@ const initial=(sex:Sex):SceneState=>({explode:0,visible:defaultVisible(sex),sele
 export default function Home(){
  const detailTitle=useRef<HTMLHeadingElement>(null);
  const [sex,setSex]=useState<Sex>('male');
- const [language,setLanguage]=useState<Language>('en');
+const [language,setLanguage]=useState<Language>('de');
  const t=(phrase:Parameters<typeof say>[1])=>say(language,phrase);
  const name=(text:string)=>term(text,language);
  const rtl=direction(language)==='rtl';

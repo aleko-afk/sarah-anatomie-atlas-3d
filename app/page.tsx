@@ -10,7 +10,7 @@ import {Sheet,SheetContent,SheetTitle,SheetDescription} from '@/components/ui/sh
 import {Combobox,ComboboxInput,ComboboxContent,ComboboxList,ComboboxItem,ComboboxEmpty} from '@/components/ui/combobox';
 import {Select,SelectContent,SelectItem,SelectTrigger} from '@/components/ui/select';
 import AnatomyScene from './scene';
-import {EDITIONS,SYSTEMS,defaultVisible,described,edition,edition_,explanation,systemName,term,type Atlas,type Concept,type SceneState,type Sex,type SystemId,type View} from './anatomy';
+import import {EDITIONS,SYSTEMS,defaultVisible,described,edition,edition_,explanation,systemName,term,latinTerm,searchTerms,type Atlas,type Concept,type SceneState,type Sex,type SystemId,type View} from './anatomy';
 import {LANGUAGES,direction,fold,say,type Language} from './i18n';
 const initial=(sex:Sex):SceneState=>({explode:0,visible:defaultVisible(sex),selected:[],isolate:false,view:'three-quarter',rotate:false,reset:0});
 export default function Home(){
@@ -19,6 +19,7 @@ export default function Home(){
 const [language,setLanguage]=useState<Language>('de');
  const t=(phrase:Parameters<typeof say>[1])=>say(language,phrase);
  const name=(text:string)=>term(text,language);
+ const latin=(text:string)=>latinTerm(text);
  const rtl=direction(language)==='rtl';
  // The document carries the language so the browser hyphenates, aligns and
  // orders punctuation correctly, and so `dir`-based styling applies.
@@ -32,7 +33,18 @@ const [language,setLanguage]=useState<Language>('de');
  const activeSystems=SYSTEMS.filter(s=>counts[s.id]>0);
  const selectedParts=state.selected.map(id=>parts.get(id)).filter(p=>!!p),selected=selectedParts[0],system=SYSTEMS.find(s=>s.id===selected?.system);
  const visibleCount=atlas?.parts.filter(p=>state.isolate?state.selected.includes(p.id):state.visible.includes(p.system)||state.selected.includes(p.id)).length??0;
- const results=useMemo(()=>{if(!atlas)return[];const term=query.toLowerCase().trim();if(!term)return edition(atlas.sex??'male').suggestions.map(name=>atlas.concepts.find(c=>c.name.toLowerCase()===name)).filter((x):x is Concept=>!!x);const folded=fold(term);return atlas.concepts.filter(c=>c.name.toLowerCase().includes(term)||c.id.toLowerCase().includes(term)||fold(name(c.name)).includes(folded)).sort((a,b)=>a.name.length-b.name.length).slice(0,80);},[atlas,query,language]);
+ const results=useMemo(()=>{
+  if(!atlas)return[];
+  const term=query.toLowerCase().trim();
+  if(!term)return edition(atlas.sex??'male').suggestions.map(name=>atlas.concepts.find(c=>c.name.toLowerCase()===name)).filter((x):x is Concept=>!!x);
+  const folded=fold(term);
+  return atlas.concepts.filter(c=>
+    c.name.toLowerCase().includes(term)||
+    c.id.toLowerCase().includes(term)||
+    fold(name(c.name)).includes(folded)||
+    searchTerms(c.name).some(value=>fold(value).includes(folded))
+  ).sort((a,b)=>a.name.length-b.name.length).slice(0,80);
+},[atlas,query,language]);
  const choose=(c:Concept)=>{setChosen(c);setState(s=>({...s,selected:c.elements,isolate:false,rotate:false}));setDetails(true);setPanel(null);};
  useEffect(()=>{if(!atlas)return;return registerAtlasTools(atlas,c=>flushSync(()=>choose(c)));},[atlas]);
  const choosePart=(id:string)=>{const p=parts.get(id);if(!p)return;setChosen({id:p.conceptId,name:p.name,elements:[id]});setState(s=>({...s,selected:[id],isolate:false,rotate:false}));setDetails(true);setPanel(null);};

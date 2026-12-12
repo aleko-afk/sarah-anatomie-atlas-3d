@@ -1,8 +1,7 @@
 
 /**
- * Anatomisches Wörterbuch
- * Deutsche und lateinische Bezeichnungen
- * für die anatomischen Strukturen der Lernapp.
+ * Anatomisches Wörterbuch für Sarahs Anatomie-Lernapp.
+ * Deutsche und lateinische Bezeichnungen.
  */
 
 export interface AnatomyTerm {
@@ -12,6 +11,7 @@ export interface AnatomyTerm {
 }
 
 export const TERMS_DE: Record<string, AnatomyTerm> = {
+  // Organe
   "heart": { de: "Herz", la: "Cor" },
   "brain": { de: "Gehirn", la: "Encephalon" },
   "spinal cord": { de: "Rückenmark", la: "Medulla spinalis" },
@@ -29,6 +29,8 @@ export const TERMS_DE: Record<string, AnatomyTerm> = {
   "thymus": { de: "Thymusdrüse", la: "Thymus" },
   "lymph node": { de: "Lymphknoten", la: "Nodus lymphoideus" },
   "skin": { de: "Haut", la: "Cutis" },
+
+  // Weibliche Anatomie
   "uterus": { de: "Gebärmutter", la: "Uterus" },
   "ovary": { de: "Eierstock", la: "Ovarium" },
   "fallopian tube": { de: "Eileiter", la: "Tuba uterina" },
@@ -38,6 +40,7 @@ export const TERMS_DE: Record<string, AnatomyTerm> = {
   "placenta": { de: "Plazenta", la: "Placenta" },
   "umbilical cord": { de: "Nabelschnur", la: "Funiculus umbilicalis" },
 
+  // Skelett und Knochen
   "skeleton": { de: "Skelett", la: "Systema skeletale" },
   "muscles": { de: "Muskulatur", la: "Systema musculare" },
   "rib": { de: "Rippe", la: "Costa" },
@@ -62,6 +65,7 @@ export const TERMS_DE: Record<string, AnatomyTerm> = {
   "calcaneus": { de: "Fersenbein", la: "Calcaneus" },
   "talus": { de: "Sprungbein", la: "Talus" },
 
+  // Schädel
   "frontal bone": { de: "Stirnbein", la: "Os frontale" },
   "parietal bone": { de: "Scheitelbein", la: "Os parietale" },
   "temporal bone": { de: "Schläfenbein", la: "Os temporale" },
@@ -74,6 +78,7 @@ export const TERMS_DE: Record<string, AnatomyTerm> = {
   "nasal bone": { de: "Nasenbein", la: "Os nasale" },
   "hyoid bone": { de: "Zungenbein", la: "Os hyoideum" },
 
+  // Muskeln
   "gluteus maximus": { de: "Großer Gesäßmuskel", la: "Musculus gluteus maximus" },
   "gluteus medius": { de: "Mittlerer Gesäßmuskel", la: "Musculus gluteus medius" },
   "gluteus minimus": { de: "Kleiner Gesäßmuskel", la: "Musculus gluteus minimus" },
@@ -86,6 +91,7 @@ export const TERMS_DE: Record<string, AnatomyTerm> = {
   "biceps femoris long": { de: "Langer Kopf des zweiköpfigen Oberschenkelmuskels", la: "Musculus biceps femoris, caput longum" },
   "biceps femoris short": { de: "Kurzer Kopf des zweiköpfigen Oberschenkelmuskels", la: "Musculus biceps femoris, caput breve" },
 
+  // Blutgefäße
   "aorta": { de: "Hauptschlagader", la: "Aorta" },
   "ascending aorta": { de: "Aufsteigende Hauptschlagader", la: "Aorta ascendens" },
   "descending aorta": { de: "Absteigende Hauptschlagader", la: "Aorta descendens" },
@@ -94,6 +100,7 @@ export const TERMS_DE: Record<string, AnatomyTerm> = {
   "pulmonary trunk": { de: "Lungenstamm", la: "Truncus pulmonalis" },
   "hepatic portal vein": { de: "Pfortader", la: "Vena portae hepatis" },
 
+  // Sinnesorgane und weitere Strukturen
   "eye": { de: "Auge", la: "Oculus" },
   "retina": { de: "Netzhaut", la: "Retina" },
   "cornea": { de: "Hornhaut", la: "Cornea" },
@@ -116,7 +123,7 @@ export const TERMS_DE: Record<string, AnatomyTerm> = {
 };
 
 /**
- * Sucht die deutsche und lateinische Bezeichnung.
+ * Sucht einen anatomischen Begriff.
  */
 export function getGermanTerm(sourceName: string): AnatomyTerm | undefined {
   const key = sourceName.toLowerCase().trim();
@@ -124,27 +131,31 @@ export function getGermanTerm(sourceName: string): AnatomyTerm | undefined {
 }
 
 /**
- * Gibt die deutsche Bezeichnung zurück.
+ * Deutsche Bezeichnung.
+ * Unbekannte Begriffe werden nicht englisch ausgegeben.
  */
 export function getGermanName(sourceName: string): string {
-  return getGermanTerm(sourceName)?.de ?? sourceName;
+  return getGermanTerm(sourceName)?.de ?? "Deutsche Bezeichnung folgt";
 }
 
 /**
- * Gibt die lateinische Bezeichnung zurück.
+ * Lateinische Bezeichnung.
  */
 export function getLatinName(sourceName: string): string {
-  return getGermanTerm(sourceName)?.la ?? "";
+  return getGermanTerm(sourceName)?.la ?? "Lateinische Bezeichnung folgt";
 }
 
 /**
- * Liefert alle Bezeichnungen für die Suche.
+ * Deutsche und lateinische Suchbegriffe.
  */
 export function getSearchNames(sourceName: string): string[] {
   const term = getGermanTerm(sourceName);
 
+  if (!term) return [];
+
   return [
-    sourceName,
-    ...(term ? [term.de, term.la, ...(term.aliases ?? [])] : [])
+    term.de,
+    term.la,
+    ...(term.aliases ?? [])
   ].filter(Boolean);
 }
